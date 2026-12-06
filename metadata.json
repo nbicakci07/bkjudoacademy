@@ -1,0 +1,10 @@
+{
+  "name": "BK Judo Academy 10.10.26 Yayında",
+  "description": "BK Judo Academy ile judo, kişisel savunma ve disiplin eğitimi alın. Çocuklar, gençler ve yetişkinler için alanında uzman sensei kadrosuyla profesyonel dojo sınıfları ve ücretsiz tanışma dersleri.",
+  "requestFramePermissions": [
+    "camera"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

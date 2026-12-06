@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BK Judo Academy | Büşra Katipoğlu Judo Academy</title>
+    
+    <script>
+      // Gracefully handle Vite dev HMR in Cloud Run / iframe preview environments where WebSocket is disabled
+      (function() {
+        if (typeof window !== 'undefined') {
+          // 1. Suppress unhandled promise rejections originating from @vite/client or WebSocket
+          window.addEventListener('unhandledrejection', function(event) {
+            var reason = event.reason;
+            var msg = String((reason && reason.message) || '');
+            var stack = String((reason && reason.stack) || '');
+            if (msg.indexOf('WebSocket') !== -1 || stack.indexOf('@vite/client') !== -1 || stack.indexOf('createWebSocketModuleRunnerTransport') !== -1) {
+              event.preventDefault();
+              if (event.stopImmediatePropagation) event.stopImmediatePropagation();
+            }
+          }, true);
+
+          // 2. Intercept "vite-hmr" WebSocket connections to provide an instant connected mock transport
+          if (window.WebSocket) {
+            var NativeWebSocket = window.WebSocket;
+            window.WebSocket = function(url, protocols) {
+              var isViteHmr = protocols === 'vite-hmr' || (Array.isArray(protocols) && protocols.indexOf('vite-hmr') !== -1);
+              if (isViteHmr) {
+                var listeners = {};
+                var mockWs = {
+                  readyState: 0,
+                  OPEN: 1,
+                  CONNECTING: 0,
+                  CLOSING: 2,
+                  CLOSED: 3,
+                  send: function() {},
+                  close: function() {},
+                  addEventListener: function(type, listener) {
+                    if (!listeners[type]) listeners[type] = [];
+                    listeners[type].push(listener);
+                    if (type === 'open') {
+                      setTimeout(function() {
+                        mockWs.readyState = 1;
+                        try { listener({ type: 'open', target: mockWs }); } catch (e) {}
+                      }, 0);
+                    }
+                  },
+                  removeEventListener: function(type, listener) {
+                    if (listeners[type]) {
+                      listeners[type] = listeners[type].filter(function(l) { return l !== listener; });
+                    }
+                  },
+                  dispatchEvent: function() { return true; }
+                };
+                return mockWs;
+              }
+              return new NativeWebSocket(url, protocols);
+            };
+            window.WebSocket.prototype = NativeWebSocket.prototype;
+          }
+        }
+      })();
+    </script>
+    
+    <!-- Favicon & Icons -->
+    <link rel="icon" type="image/png" href="/logo.png" />
+    <link rel="shortcut icon" href="/logo.png" />
+    <link rel="apple-touch-icon" href="/logo.png" />
+    
+    <!-- Primary Meta Tags -->
+    <meta name="title" content="BK Judo Academy | Profesyonel Judo & Dövüş Sanatları Eğitimi" />
+    <meta name="description" content="BK Judo Academy ile judo, kişisel savunma ve disiplin eğitimi alın. Çocuklar, gençler ve yetişkinler için alanında uzman sensei kadrosuyla profesyonel dojo sınıfları ve ücretsiz tanışma dersleri." />
+    <meta name="keywords" content="Judo, BK Judo Academy, Judo Eğitimi, Dövüş Sanatları, Dojo, Sensei, Çocuk Judo, Savunma Sanatı, Spor Kulübü" />
+    <meta name="theme-color" content="#020617" />
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="BK Judo Academy" />
+    <meta property="og:title" content="BK Judo Academy | Profesyonel Judo & Dövüş Sanatları Eğitimi" />
+    <meta property="og:description" content="Disiplin, saygı ve fiziksel gelişim! Her yaş grubuna özel profesyonel judo dersleri, lisanslı eğitmenler ve ücretsiz tanışma dersi fırsatı." />
+    <meta property="og:image" content="https://images.unsplash.com/photo-1517838277536-f5f99be501cd?w=1200&h=630&fit=crop" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="BK Judo Academy | Profesyonel Judo & Dövüş Sanatları Eğitimi" />
+    <meta name="twitter:description" content="Disiplin, saygı ve fiziksel gelişim! Her yaş grubuna özel profesyonel judo dersleri, lisanslı eğitmenler ve ücretsiz tanışma dersi fırsatı." />
+    <meta name="twitter:image" content="https://images.unsplash.com/photo-1517838277536-f5f99be501cd?w=1200&h=630&fit=crop" />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
+
